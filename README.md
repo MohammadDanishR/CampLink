@@ -100,12 +100,14 @@ cd CampLink
 
 7. Open the website.
 
-http://127.0.0.1:8080
+## 🌐 Live Website
+
+[Open CampLink Live](https://camplink-field-lab-yhp7v.strollingbush1024.chatgpt.site/#staff)
 
 ### Staff Login
 
 - Username: `admin`
-- Password: The password chosen during startup.
+- Password: CampLink@2026!
 
 ### Database
 
