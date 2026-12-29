@@ -1,0 +1,118 @@
+CAMPLINK  |  Windows learning edition
+======================================
+
+Your goal is to follow one fictional water request from a citizen's browser into a
+database and back to the staff inbox. This runs locally. It cannot send help.
+
+1. Get ready
+------------
+Extract the whole ZIP to a folder such as C:\CampLinkLab. Open that folder.
+Install Microsoft OpenJDK 21 for Windows. Choose the matching system architecture.
+https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-21
+Open a NEW PowerShell window. Run these separately and expect version 21.
+
+  java -version
+  javac -version
+
+The first exercise needs only a JDK, browser and Windows PowerShell.
+For reading and changing source, install VS Code and Extension Pack for Java.
+https://code.visualstudio.com/download
+https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack
+
+2. Run the compiled application
+--------------------------------
+Double-click Start-Learning.bat. Choose a practice admin password of 12 to 120
+characters in the terminal. Keep that window open. Wait for Started Application.
+In Chrome or Edge, use the same address throughout the exercise.
+
+  http://127.0.0.1:8080
+
+Select Staff portal and sign in as admin with the password you just chose.
+Open a second tab in the SAME window for the read-only Data Lab.
+
+  http://127.0.0.1:8080/learn.html
+
+Select citizen_ticket. Expect no rows on a fresh start. The viewer displays
+fixed, read-only queries. It shows selected columns and extracts category,
+people and status from the ticket's JSON payload.
+
+3. Make a real local database change
+--------------------------------------
+Press Ctrl+Shift+N to open a private window in Chrome or Edge.
+Open http://127.0.0.1:8080 and choose Create account. Use a fictional name,
+a username such as learner01 and a separate practice password. Leave phone blank.
+
+Choose Request help. Select Water, use the sample location, enter 3 people and
+type "Practice water request". Submit. Copy the CL- tracking ID.
+
+In the admin window refresh the Data Lab. Match your ID in citizen_ticket.
+Select work_log to see its history. Under account, look at the two different roles.
+Return to the app and open Citizen inbox. Verify the ticket and enter an update.
+Refresh citizen_ticket in Data Lab and look for Verified. Check the citizen window
+for the update. Continue through assignment, completion, confirmation and rating.
+
+The citizen_ticket table is for individual reports. The supply_request table is
+for camp orders. A citizen's report does not automatically reserve stock.
+
+4. See the browser connection
+------------------------------
+In the citizen window, after login, press F12 and choose Network, then Fetch/XHR.
+Submit a second report. Select the POST request ending in /api/ticket.
+Payload shows the fields the browser sent. Response contains the tracking ID.
+GET /api/board loads records allowed for the logged-in user. The application
+checks /api/revision while the tab is visible to discover changes.
+Do not share sign-in payloads, cookies, passwords or personal information.
+
+5. Edit and debug the source
+------------------------------
+Stop the terminal version with Ctrl+C. Stopping erases the in-memory demo.
+In VS Code use File > Open Folder and choose the folder containing pom.xml.
+The Java extension imports the Maven project. Keep internet access on for
+the first import. Wait for Java to finish loading the dependencies.
+
+Press Ctrl+P and open Portal.java. Find "insert into citizen_ticket" with Ctrl+F.
+Click the gutter beside db.update to set a red breakpoint. Choose Run and Debug,
+select CampLink local learning mode, and press F5. Set a fresh admin password.
+Open the local site and register again. Submit a citizen report. When Java pauses,
+inspect ref, reporter and t in Variables. Press F10 to step over the SQL call.
+Press F5 to continue and allow the transaction to commit before checking Data Lab.
+Shift+F5 stops debugging. After edits, restart F5 to run your new source.
+Start-Learning.bat always runs the original prebuilt JAR.
+
+6. Code map (use Ctrl+P in VS Code)
+-------------------------------------
+Under src/main/resources/static
+  index.html       Loads scripts and styles
+  portal.js        Citizen forms and ticket status cards. Find portalSave.
+  app.js           api() sends JSON using fetch(). refresh() loads the board.
+  learn.js         Requests a selected table from the Data Lab
+  style.css        Layout, colours and responsive design
+
+Under src/main/java/camp
+  Application.java         Starts Spring Boot
+  Access.java              Login, password checking, session and role checks
+  Portal.java              Registration, reports, verification and feedback
+  Operations.java          Staff operations and the shared board
+  LearningController.java  Admin-only fixed SELECT queries for this lab
+  Ledger.java              Inventory changes
+
+Under src/main/resources
+  application.properties       Default local PostgreSQL connection settings
+  application-demo.properties  Overrides the connection to use H2 in memory
+  schema.sql                   Creates the database tables
+
+Java serves both the browser UI and API on port 8080. Spring supplies the database
+connection to JdbcTemplate and JPA. H2 runs inside the Java process. No separate
+database service is needed. This lab never connects to the hosted CampLink database.
+Closing the browser alone does not stop the server. Stopping Java resets the lab.
+Use only fictional records. The Data Lab endpoint requires both demo and learn.
+
+Troubleshooting
+----------------
+If Java is missing, enable Add to PATH in the JDK installer and reopen VS Code.
+If port 8080 is busy, close your other CampLink server before restarting.
+If the browser shows an old session, sign out and reopen the local URL.
+If Data Lab asks for access, sign in as admin in the same browser window.
+If F5 cannot find the project, confirm that the open folder contains pom.xml,
+src and .vscode. Wait until the Java extension has finished importing it.
+Do not use Live Server or double-click index.html. Both skip the Java backend.

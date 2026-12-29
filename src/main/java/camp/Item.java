@@ -1,0 +1,2 @@
+package camp;
+public enum Item { FOOD_PACKETS, WATER, MEDICINE_KITS, BLANKETS, HYGIENE, ANIMAL_FEED }

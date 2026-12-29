@@ -1,0 +1,12 @@
+{
+ "version":"0.2.0",
+ "configurations":[
+  {
+   "type":"java","request":"launch","name":"CampLink local learning mode",
+   "mainClass":"camp.Application","console":"integratedTerminal",
+   "args":"--spring.profiles.active=demo,learn",
+   "env":{"CAMPLINK_ADMIN_PASSWORD":"${input:localPassword}","PORT":"8080"}
+  }
+ ],
+ "inputs":[{"id":"localPassword","type":"promptString","description":"New local admin password (12 to 120 characters)","password":true}]
+}

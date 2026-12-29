@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampLink | Data lab</title>
+<style>
+@font-face{font-family:DM;src:url(dm.woff2)}*{box-sizing:border-box}body{background:#f2f7f7;margin:0;color:#143745;font:16px/1.5 DM,system-ui}header{background:#0f3440;color:white;padding:25px 6%}a{color:inherit}header a{float:right}main{margin:30px auto;max-width:1150px;padding:0 5%}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-1px;margin:5px 0}section{background:white;padding:22px;margin:16px 0;border:1px solid #d7e5e7;border-radius:16px}small{font-size:14px;color:#53717b}.line{display:flex;gap:12px;flex-wrap:wrap;align-items:center}select,button{padding:11px 15px;border:1px solid #c6d8d9;border-radius:9px;background:white;color:inherit;font:inherit;max-width:100%}button{background:#086e61;color:white;cursor:pointer}pre{padding:16px;color:#a9f2d8;background:#0f3440;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;border-bottom:1px solid #dfeceb;padding:12px;white-space:nowrap}th{text-transform:lowercase;background:#eff7f7}code{color:#007462}#state{color:#8d311e}h2{font-size:20px;margin:0 0 10px}
+</style><script defer src="learn.js"></script></head>
+<body><header><a href="/" target="_blank" rel="noopener">Open CampLink</a><b>CampLink / Data lab</b></header>
+<main><small>LOCAL H2 · ADMIN ONLY · READ ONLY</small><h1>Follow a request into the database</h1>
+<p>Open CampLink in a private window as a citizen. Submit a Water request. Come back here and refresh to find your tracking ID.</p>
+<section><div class="line"><label for="table">Table</label><select id="table"></select><button id="reload">Refresh rows</button></div>
+<p id="lesson"></p><code id="code"></code><pre id="sql" hidden></pre>
+<small id="summary"></small><div id="state" role="status"></div><div class="scroll" id="result"></div></section>
+<section><h2>Trace the same request in VS Code</h2>Use Ctrl+P to open each file. Search for the function name with Ctrl+F.
+<ol><li><code>portal.js → portalSave</code> collects the report.</li><li><code>app.js → api</code> sends JSON to <code>POST /api/ticket</code>.</li><li><code>Access.java → preHandle</code> checks your session.</li><li><code>Portal.java → submit</code> saves the ticket and records an audit entry.</li><li><code>Operations.java → board</code> loads the appropriate reports for each role.</li></ol>
+<small>This viewer shows up to 50 rows per table. It omits credentials, phone numbers, photos and receipt codes. Closing the Java server clears these practice records.</small></section></main></body></html>

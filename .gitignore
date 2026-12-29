@@ -1,0 +1,10 @@
+*.jar
+target/
+.env*
+*.log
+target/
+data/
+*.mv.db
+*.trace.db
+.env
+*.log
