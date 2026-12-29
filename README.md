@@ -107,7 +107,7 @@ cd CampLink
 ### Staff Login
 
 - Username: `admin`
-- Password: CampLink@2026!
+- Password:  Set privately during local startup.
 
 ### Database
 
@@ -125,11 +125,36 @@ PostgreSQL configuration is also available through the project configuration.
 
 ### Database Viewer
 
-After signing in as an administrator, visit
+## Database Viewer (Local Data Lab)
 
-http://127.0.0.1:8080/learn.html
+The Data Lab allows administrators to inspect database records
+and understand how CampLink stores requests and accounts.
 
-The Data Lab allows administrators to inspect selected database records.
+### How to Access
+
+1. Run CampLink in VS Code using F5.
+2. Open http://127.0.0.1:8080
+3. Sign in through the Staff Portal as `admin`.
+4. Open http://127.0.0.1:8080/learn.html
+5. Select a table from the dropdown.
+6. Click Refresh rows.
+
+### Available Tables
+
+- `account` — Registered accounts and roles
+- `citizen_ticket` — Citizen emergency reports
+- `citizen_profile` — Citizen profile information
+- `supply_request` — Relief supply requests
+- `work_log` — Staff activity history
+
+The Data Lab is read-only and excludes passwords.
+
+## Live Website
+
+[Open CampLink Live](https://camplink-field-lab-yhp7v.strollingbush1024.chatgpt.site/#staff)
+
+The live website uses a separate online database.
+Administrators can view registered users through Settings.
 
 ## Example Workflow
 
